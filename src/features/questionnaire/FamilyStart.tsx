@@ -247,7 +247,41 @@ const extraCards=[
  ['Una señal para pedir ayuda','Durante una tarea habitual, muestra tu mano abierta y di «ayuda» mientras le ofreces apoyo.','Si te acerca un objeto o te mira buscando ayuda, responde enseguida.','Si no usa ese gesto, acepta cualquier otra señal. No le quites objetos para obligarlo a pedir.','¿Cómo reconociste que necesitaba ayuda?'],
  ['Cuando parece no escuchar','En una rutina tranquila, ponte cerca sin exigirle que te mire. Acompaña una frase breve con un gesto conocido.','Observa si el gesto o mostrar el objeto le facilita entender lo que viene.','Evita probar su audición con ruidos fuertes. Pide una revisión de audición y lenguaje.','¿Qué entiende mejor cuando ve el objeto?'],
 ]
-const book=[...cards,...more,observe,...extraCards]
+const speechSources=[
+ ['ASHA · Comunicación aumentativa y alternativa','https://www.asha.org/public/speech/disorders/aac/'],
+ ['ASHA · Ampliar las palabras del niño','https://inte.asha.org/siteassets/early-intervention/ei-toolkit-strategy-spotlight-sheet-expanding-your-childs-words.pdf'],
+ ['Berkshire Healthcare · Habla poco clara','https://www.berkshirehealthcare.nhs.uk/advice/communication-and-hearing/helping-children-with-unclear-speech'],
+ ['ASHA · Funciones comunicativas de la repetición','https://www.asha.org/Practice-Portal/Clinical-Topics/Autism'],
+ ['NHS · Comunicación sin presión','https://www.nhs.uk/mental-health/conditions/selective-mutism/']
+]
+const speech=[
+ {scene:'Todavía no usa palabras',title:'¿Seguimos con la pelota?',file:'pelota',ref:0,why:'Un movimiento, un sonido o un gesto pueden ser una manera de participar. Averigua qué significa para tu niño en ese momento.',materials:'Una pelota grande y blanda o un par de medias enrolladas. Si ya usa un comunicador, déjalo a su alcance.',steps:['Si le interesa, haz rodar la pelota despacio por el piso. Pon la mano abierta junto a la pelota para mostrar que puedes recibirla.','En una pausa natural, observa si acerca la pelota, mueve la mano o hace un sonido. Di «otra vez» mientras la devuelves si parece disfrutarlo.','Si la aparta o cambia de juego, acepta el final. No esperes una palabra para devolverle su juguete.'],phrase:'Otra vez… ahí va.',alt:'Si prefiere tenerla, deja que la conserve y juega en paralelo con las medias.',next:'¿Qué hizo antes de que continuaran? En otra ocasión observa si usa la misma señal para otro juego.'},
+ {scene:'Usa pocas palabras',title:'Una palabra más al mirar un cuento',file:'cuento',ref:1,why:'Puedes ofrecer una frase un poco más larga a partir de lo que ya expresa, sin pedir que la copie.',materials:'Un cuento o una foto familiar que le guste.',steps:['Deja que elija qué mirar y acompaña su interés. Si señala un perro, nómbralo una vez.','Si dice «perro», responde «perro grande». Si dice «corre», puedes decir «corre rápido».','Espera a que cambie la página, señale otra cosa o comente. Sigue su iniciativa sin preguntarle qué es cada dibujo.'],phrase:'¡El perro corre!',alt:'Si cierra el libro, guárdalo. Puedes comentar lo que hace en otro momento, por ejemplo «rueda» cuando empuja un auto.',next:'¿Qué imagen le interesó? Vuelve a esa página si la elige, aunque todavía no use una palabra nueva.'},
+ {scene:'Habla y cuesta entenderle',title:'Aclarar un mensaje sin corregir',file:'zapato',ref:2,why:'En una salida, «pato» podría referirse a un zapato o a un juguete. La situación ayuda, pero es mejor comprobarlo.',materials:'Sus zapatos y un objeto que pueda mostrarte.',steps:['Escucha el mensaje completo. Si entendiste una parte, díselo con naturalidad.','Si crees que pide el zapato, muéstralo y pregunta una vez si era eso. Dale tiempo para aceptar o rechazar.','Si confirma, responde usando la palabra completa y atiende su pedido. Si rechaza, reconoce que te equivocaste.'],phrase:'Pensé que era el zapato. ¿Me muestras?',alt:'Si vuelve a intentarlo y sigue siendo difícil, acepta un gesto, un dibujo o que te lleve al lugar. Evita pedirle que pronuncie por partes.',next:'¿Se entendieron al ver el objeto? Si cuesta comprenderle a menudo, pide una evaluación de habla y audición.'},
+ {scene:'Repite frases que escuchó',title:'Escuchar lo que puede querer decir',file:'puerta',ref:3,why:'Repetir una frase se llama ecolalia. Puede servir para comunicar algo, pero la frase por sí sola no revela la intención ni establece un diagnóstico.',materials:'Una situación cotidiana, por ejemplo al llegar a la puerta.',steps:['Si repite «¿nos vamos?», observa qué hace y qué sucedía antes. Puede estar recordando una frase conocida.','Si se acerca a la puerta, puedes señalarla y preguntar una vez si quiere salir. Acepta una respuesta con gesto o comunicador.','Si no queda claro, reconoce la duda y describe lo que sí sabes. No interrumpas la repetición para exigir otra frase.'],phrase:'Te escuché. Estamos junto a la puerta.',alt:'Si la pregunta añade tensión, deja de preguntar y acompaña en silencio. Evita interpretar una repetición como un sí.',next:'¿Usó la misma frase en otra situación? Compara lo que pasaba alrededor antes de asignarle un significado.'},
+ {scene:'Habla en casa y se queda callado fuera',title:'Llegar a una visita sin tener que hablar',file:'visita',ref:4,why:'El lugar y las personas pueden cambiar lo cómodo que se siente. Una situación aislada no permite saber el motivo.',materials:'Una actividad familiar, como mirar un álbum junto a alguien de confianza.',steps:['Antes de la visita, pide que lo saluden sin esperar una respuesta. Acuerden un lugar donde pueda retirarse.','Al llegar, si quiere, miren el álbum juntos a cierta distancia. Comenta una foto sin pedirle que la explique.','Si señala o habla, responde con naturalidad. Permite que elija si quiere seguir cerca de la visita.'],phrase:'Puedes quedarte aquí conmigo.',alt:'Si se tensa, ofrece un lugar tranquilo. Evita presentarlo como tímido o anunciar a todos que por fin habló.',next:'¿Con quién y dónde estuvo más cómodo? Si el silencio persiste y le impide pedir ayuda o participar, solicita evaluación.'},
+ {scene:'Señala o me lleva de la mano',title:'Seguir el gesto hasta lo que necesita',file:'vaso',ref:0,why:'Una señal ya puede iniciar una conversación. Ponerle palabras mientras respondes permite que el niño vea que su mensaje cuenta.',materials:'Un vaso de uso diario y, si ya lo utiliza, su tablero o comunicador.',steps:['Si te lleva a la cocina, acompáñalo y observa hacia dónde señala. Mantén los objetos peligrosos fuera de alcance.','Si señala su vaso, di «agua» y ofrécele agua enseguida. Nunca condiciones el acceso a que hable o señale mejor.','Si rechaza el vaso, acepta el rechazo. Mira si intenta mostrarte otra cosa.'],phrase:'Aquí está tu vaso. ¿Era esto?',alt:'Si señalar le cuesta, muestra el objeto en una posición accesible. Acepta su forma habitual de elegir, sin moverle la mano.',next:'¿Cómo mostró que sí o que no? Comparte con otra persona de confianza qué señal viste y cómo respondiste.'},
+ {scene:'Se frustra cuando no le entiendo',title:'Dar una pausa y volver a entenderse',file:'ayuda',ref:0,why:'Si intenta pedir algo y se angustia, insistir con muchas preguntas puede hacer más difícil aclarar el mensaje.',materials:'Su forma habitual de comunicarse. En un momento tranquilo pueden acordar una señal de pausa.',steps:['Detén las preguntas. Comprueba primero si necesita consuelo, atención por dolor o ayuda inmediata.','Si acepta tu cercanía, reconoce que no entendiste. Haz una pausa y deja disponible su comunicador.','Cuando esté cómodo, ofrece una sola vía para aclarar el mensaje, como mostrarte el objeto. Respeta si no quiere continuar.'],phrase:'Aún no entendí. Estoy aquí contigo.',alt:'Si se angustia más, deja la actividad. No provoques otra frustración para practicar. Si el dolor es intenso o el llanto inusual e inconsolable, busca atención médica urgente.',next:'En un momento tranquilo, ¿qué señal de pausa le resulta fácil usar? Respóndele cuando la use, aunque la actividad quede sin terminar.'}
+]
+const emotionSources=[
+ ['NICE · Entorno, cambios y apoyos en el autismo infantil',nice],
+ ['Academia Americana de Pediatría · Conducta en niños pequeños','https://www.healthychildren.org/Spanish/ages-stages/toddler/Paginas/Aggressive-Behavior.aspx'],
+ ['UNICEF · Cómo afrontar la separación','https://www.unicef.org/parenting/es/cuidado-infantil/como-afrontar-ansiedad-separacion-de-tu-hijo']
+]
+const emotions=[
+ {scene:'Llora cuando le corrigen',title:'Una indicación y una pausa',file:'indicacion',ref:1,why:'Imagina que se derrama el agua y rompe a llorar cuando alguien le dice que tenga cuidado. En ese momento, quizá le cueste escuchar más indicaciones.',materials:'Un paño y un lugar seguro, lejos del piso mojado.',steps:['Evita que resbale y comprueba si se lastimó. Deja que hable una sola persona.','En vez de pedirle explicaciones, describe lo que pasó con pocas palabras. Respeta si quiere espacio.','Cuando se calme, muestra cómo secas el agua. Puede acercarte el paño si quiere. Termina tú si lo necesita.'],phrase:'Se cayó el agua. Yo te ayudo.',alt:'Si hablar aumenta el llanto, espera cerca sin insistir. Deja la explicación para más tarde.',next:'¿Qué cambió cuando hubo menos voces? Observa una situación natural, sin provocarla.'},
+ {scene:'Se angustia al terminar el juego',title:'Guardar una construcción para después',file:'torre',ref:0,why:'Tal vez le preocupa perder lo que construyó o no sabe qué viene después. Puedes hacer visible el cambio sin pedirle que deje de sentirse triste.',materials:'Una bandeja estable o un lugar seguro para los juguetes grandes.',steps:['Antes de terminar, muestra lo que viene después, por ejemplo los zapatos si van a salir.','Anuncia un último turno si hay tiempo. Ofrece dejar la torre en un lugar seguro o dibujarla en papel.','Cumple lo acordado. Si no se puede conservar la torre, dilo con claridad y acompaña la transición.'],phrase:'Un bloque más y nos ponemos los zapatos.',alt:'Si ya hay angustia, reduce las palabras. Ofrece compañía y ayuda para la salida. No exijas que ordene para recibir consuelo.',next:'¿Le ayudó saber qué seguía o saber dónde quedaría su juego?'},
+ {scene:'Se esconde cuando se acercan otros niños',title:'Elegir desde dónde mirar',file:'parque',ref:0,why:'Observar el juego desde lejos puede resultarle cómodo. Si se esconde o pide irse, averigua si necesita más distancia o si algo le asustó.',materials:'Un lugar conocido con salida fácil y una persona de confianza.',steps:['Al llegar, muestra dos lugares seguros, como una banca tranquila y un camino apartado.','Acepta la distancia que elija. Si otro niño se acerca, puedes pedirle que deje un poco de espacio.','Si decide irse, acompáñalo. Luego, en calma, escucha si quiere contarte algo con palabras o gestos.'],phrase:'Podemos mirar desde aquí o irnos.',alt:'Si alguien lo está molestando, protégelo y avisa al adulto responsable. Evita pedir que vuelva a acercarse para comprobarlo.',next:'¿Con qué distancia se sintió cómodo? Si el miedo limita sus salidas, coméntalo en una consulta.'},
+ {scene:'Se tapa los oídos con algunos sonidos',title:'Preparar un lugar más tranquilo',file:'ruido',ref:0,why:'Un ruido cotidiano puede resultar muy molesto. Taparse los oídos puede ser su manera de protegerse.',materials:'Un rincón tranquilo bajo supervisión. No necesitas comprar materiales.',steps:['Si vas a encender la licuadora, avisa antes y deja que se aleje con un adulto.','Si el ruido ya empezó, apaga el aparato cuando sea seguro o acompáñalo a un sitio menos ruidoso.','En calma, acuerden cómo pedir una pausa. Si se tapa los oídos, acepta esa señal sin pedir otra.'],phrase:'Te escucho. Vamos a un lugar tranquilo.',alt:'No reproduzcas el sonido para entrenarlo ni le retires las manos de los oídos. Si parece haber dolor o un cambio de audición, busca evaluación médica.',next:'¿Qué sonidos le molestan y qué distancia le ayuda?'},
+ {scene:'Le cuesta cuando cambian los planes',title:'Mostrar qué cambia y qué se mantiene',file:'lluvia',ref:0,why:'Si empieza a llover y se cancela el parque, puede necesitar tiempo para entender que el plan cambió.',materials:'Dos objetos conocidos, por ejemplo un cuento y una pelota blanda.',steps:['Di qué cambió y reconoce la decepción. No prometas otra salida si todavía no sabes cuándo será.','Menciona una cosa que sigue igual, como merendar juntos.','Cuando esté listo, muestra dos alternativas posibles. Espera y acepta que no elija ninguna.'],phrase:'Hoy llueve. Sé que querías ir. Seguimos juntos.',alt:'Si las opciones lo abruman, guarda los objetos y acompáñalo sin pedir una decisión.',next:'¿Le resultó más claro ver los objetos o escuchar una frase breve?'},
+ {scene:'Se frustra cuando algo no sale',title:'Pedir ayuda sin terminar la tarea',file:'cierre',ref:1,why:'Un cierre atascado puede convertir una tarea conocida en un momento difícil. Parar también es una opción.',materials:'Una prenda cómoda con un cierre en buen estado.',steps:['Si el cierre se atasca, comprueba que no pellizque la piel. Deja de tirar.','Ofrece ayuda con una palabra o un gesto. Si acepta, resuelve la parte difícil.','Dale la opción de continuar o dejar que tú termines. Si hay prisa, encárgate tú.'],phrase:'¿Te ayudo o hacemos una pausa?',alt:'Si rechaza la ayuda, no le muevas las manos. Si es posible, ofrece otra prenda cómoda.',next:'¿Qué parte pudo elegir? Observa si le sirvió que hicieras solo el primer paso.'},
+ {scene:'Llora cuando me despido',title:'Una despedida que pueda reconocer',file:'despedida',ref:2,why:'Quedarse con otra persona puede ser difícil incluso si la conoce. Una despedida previsible le permite saber qué ocurrirá.',materials:'Una persona de confianza y una referencia que entienda, como el final de la merienda.',steps:['Antes de salir, explica quién se quedará con él y cuándo volverás con una referencia realista.','Despídete de forma breve y visible. Puede elegir entre un gesto, un abrazo si lo quiere o mirar.','Deja que la persona a cargo le ofrezca una actividad conocida y consuelo. Cumple lo que anunciaste.'],phrase:'La abuela se queda contigo. Vuelvo después de la merienda.',alt:'Cambia la frase para que sea cierta. Si no hay una persona segura que pueda cuidarlo, no lo dejes solo.',next:'Pregunta qué le dio tranquilidad después de la despedida. Si el malestar persiste o afecta su día, solicita orientación.'}
+]
+const lessons=[...speech,...emotions]
+function chosenSpeech(value:unknown):number[]{
+ return Array.isArray(value)?Array.from(new Set<number>(value.filter(i=>Number.isInteger(i)&&i>=24&&i<24+lessons.length))):[]
+}
+const book=[...cards,...more,observe,...extraCards,...lessons.map(x=>[x.title,x.steps[0],x.steps[1],x.alt,x.next])]
 const meanings=[
  'Elegir entre objetos permite expresar preferencias incluso sin hablar.',
  'A veces cuesta más dejar lo que disfruta que empezar lo siguiente. Un aviso permite anticipar el cambio.',
@@ -275,20 +309,45 @@ const meanings=[
 ]
 const art=[0,1,2,3,4,5,5,0,1,4,3,2,0,0,2,1,3,0,5,3,1,2,0,0]
 const examples=['¿Pelota o cuento?','Primero guardamos y después salimos.','Voy a jugar aquí a tu lado.','¿Quieres que te ayude con la manga?','Ahora pijama y luego cuento.','¿Me ayudas?','Esto puede esperar.','Podemos parar.','Hay mucho ruido. Podemos salir.','Estoy aquí contigo.','Este va aquí.','¿Otra vez?','Auto rojo.','¿Me muestras cuál?','Podemos mirar desde aquí.','Estoy aquí. No tienes que hablar ahora.','¿Lo hacemos juntos?','Puedes señalar si quieres.','Te acompaño.','Vamos a secarnos.','Volveré después de la merienda.','Mira cómo rueda.','¿Te ayudo?','Aquí están tus zapatos.']
+lessons.forEach((x,i)=>{art.push(i<7?0:1);examples.push(x.phrase);meanings.push(x.why)})
 const keywords:[number,string,RegExp][]=[
- [8,'Ruido o sonidos',/ruido|licuadora|aspiradora|grito|cohete|musica/],
- [14,'Otros niños',/niñ|nin[oa]|parque|compan|colegio|recreo/],
- [20,'Separación',/separ|desped|me voy|se va|dejo en/],
- [4,'Descanso',/dorm|suen|noche|cama/],
- [19,'Agua o aseo',/bano|banar|agua|lavar|ducha/],
- [1,'Cambios de actividad',/termin|salir|cambi|apagar/],
- [13,'No se entiende lo que dice',/entiend|entend|habla|palabra/],
- [3,'Ropa o zapatos',/ropa|zapato|vestir/],
+ [27,'Repite palabras o frases',/repite|ecolalia|imita frases/],
+ [30,'Frustración al comunicarse',/se frustra cuando|se desespera cuando/],
+ [8,'Molestia con sonidos',/\b(ruidos?|licuadora|aspiradora|gritos?|cohetes?|musica|secadora|tapa (los )?oidos|bocina|sonidos?)\b/],
+ [14,'Estar cerca de otros niños',/otros ninos|otros chicos|companeros|recreo|se esconde|miedo a los ninos/],
+ [20,'Despedirse o separarse',/separar|separacion|desped|cuando me voy|dejo en el nido|se queda sin mi/],
+ [9,'Volver a dormir tras despertarse',/despierta|despertares|desvelo|madrugada/],
+ [4,'Conciliar el sueño',/no (se )?duerme|dormirse|acostarse|le cuesta dormir|insomnio/],
+ [19,'Lavarse o bañarse',/banarse|banarlo|lavar|ducha|lavarse|cepill/],
+ [1,'Pasar de una actividad a otra',/termina|apago|apagar|cambio de|cambios|dejar de jugar|cambiar de/],
+ [13,'Entender lo que dice',/no (le |lo |la |se )?entiend[oae]|pronuncia|habla poco claro|no (le |lo |la )?entendemos/],
+ [12,'Expresarse con pocas palabras',/pocas palabras|no habla|no dice|no usa palabras|solo dice|habla muy poco/],
+ [17,'Hablar menos fuera de casa',/solo habla en casa|se queda callad|fuera de casa no habla|en (el colegio|el nido|la escuela) no habla/],
+ [0,'Pedir con gestos o señalar',/de la mano|senala|apunta con|gestos|me lleva|no logra pedir/],
+ [3,'Vestirse o ponerse zapatos',/ropa|zapatos?|vestir|camiseta|medias|pantalon/],
+ [15,'Acompañar el llanto',/llora|llanto|berrinche|pataleta|se angustia/],
+ [22,'Pedir ayuda',/pedir ayuda|pide ayuda|cuando no le sale/],
+ [10,'Guardar juguetes',/guardar (los |sus )?juguetes|recoger (los |sus )?juguetes/],
+ [2,'Compartir el juego',/juega sol|jugar sol|compartir|turnos/],
+ [23,'Audición o comprensión',/parece no oir|no escucha|no responde a su nombre|no oye/],
 ]
 function suggest(text:string){
- const plain=text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
- return keywords.filter(x=>x[2].test(plain))
+ const parts=text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[,.;!?\n]|\b(?:pero|aunque)\b/).map(s=>s.trim()).filter(s=>!/(?:\b(?:no|nunca|sin|ya no) (?:le |se |tiene |hay )?(?:molesta|asusta|llora|despierta|angustia|tapa|problemas|miedo|dificultad)|sin problemas|no le cuesta|no tengo problemas|duerme bien|no tiene miedo|no se asusta)/.test(s))
+ return keywords.filter(([,,re])=>parts.some(s=>re.test(s)))
 }
+type NotesByStep=Record<number,string>
+type TopicsByStep=Record<number,number[]>
+function confirmedFor(value:unknown,legacy:number[]):TopicsByStep{
+ if(!value||typeof value!=='object')return {5:legacy}
+ const out:TopicsByStep={}
+ for(const [k,v] of Object.entries(value)){
+  if(/^([0-9]|1[0-2])$/.test(k)&&Array.isArray(v))out[Number(k)]=v.filter(id=>keywords.some(([n])=>n===id))
+ }
+ return out
+}
+const oldEnds=questions.map(q=>q.options.length-1)
+questions.forEach((q,k)=>{if(k>=2&&k!==5)q.options.push('Otra situación · Escribir mi respuesta')})
+function otherIndex(k:number){return k<2?-1:k===5?7:oldEnds[k]+1}
 function matches(rows:number[][],tags:number[]){
  const list=new Map<number,string[]>()
  function add(id:number,why:string){list.set(id,[...(list.get(id)??[]),why])}
@@ -307,7 +366,21 @@ function matches(rows:number[][],tags:number[]){
  return Array.from(list,([id,why])=>({id,why}))
 }
 const storage='lumi.observaciones.5'
-type Entry={id:number;outcome:number;date:string}
+type Entry={id:number;outcome:number;date:string;support?:number}
+const supports=['Dar más tiempo','Mostrar cómo hacerlo','Usar gestos','Bajar el ruido','Estar cerca','Hacer una pausa']
+function supportOf(e:Entry){
+ return typeof e.support==='number'&&Number.isInteger(e.support)?supports[e.support]:undefined
+}
+function summaryOf(days:WeekDay[]){
+ const entries=days.filter((d):d is Entry=>d!=='rest')
+ const attempts=entries.filter(e=>e.outcome!==3)
+ const counts=supports.map((label,i)=>({label,n:attempts.filter(e=>e.support===i).length})).filter(x=>x.n)
+ return {attempts:attempts.length,rests:days.length-entries.length,skipped:entries.length-attempts.length,counts}
+}
+function changesAfter(e:Entry){
+ return ['La próxima propuesta pasa a otra cartilla si hay más disponibles.','La misma cartilla queda para otra ocasión, con un solo paso.','Esta cartilla queda fuera de las propuestas mientras su último registro indique malestar.','La actividad queda pendiente para otra ocasión.'][e.outcome]
+}
+
 type WeekDay = Entry | 'rest'
 function restoreWeek(value:unknown):WeekDay[]{
  if(!Array.isArray(value)||value.length>7)return []
@@ -315,7 +388,7 @@ function restoreWeek(value:unknown):WeekDay[]{
 }
 function schedule(ids:number[],days:WeekDay[],history:Entry[]){
  const options=ids.filter(id=>history.find(e=>e.id===id)?.outcome!==2)
- const lastDay=days[days.length-1]
+ const lastDay=days.slice().reverse().find(d=>d!=='rest') as WeekDay|undefined
  const lastId=lastDay && lastDay!=='rest'?lastDay.id:undefined
  const repeat=lastDay&&lastDay!=='rest'&&[1,3].includes(lastDay.outcome)
  const next=lastId===undefined?-1:options.indexOf(lastId)
@@ -324,7 +397,7 @@ function schedule(ids:number[],days:WeekDay[],history:Entry[]){
 }
 function recover(){
  try{
- const p=JSON.parse(localStorage.getItem(storage)||'null') as {rows:number[][];tags:number[];history:Entry[];extraAnswers?:DetailMap;week?:WeekDay[];choice?:number|null}|null
+ const p=JSON.parse(localStorage.getItem(storage)||'null') as {rows:number[][];tags:number[];history:Entry[];confirmed?:TopicsByStep;extraAnswers?:DetailMap;added?:number[];week?:WeekDay[];choice?:number|null}|null
  if(p && Array.isArray(p.rows)&&p.rows.length===questions.length&&p.rows.every((r,k)=>Array.isArray(r)&&r.length&&r.every(i=>Number.isInteger(i)&&questions[k].options[i]))&&Array.isArray(p.tags)&&p.tags.every(i=>keywords.some(k=>k[0]===i))&&Array.isArray(p.history)&&p.history.every(e=>book[e.id]&&feedback[e.outcome]&&typeof e.date==='string'))return p
  }catch{return null}
  return null
@@ -362,6 +435,8 @@ const coaching:Record<number,string[]>={
  13:['Cuando no entiendes una palabra','Si reconoces parte de lo que dice, confirma solo esa parte.','Si se acerca a la mesa, ofrece mostrarte el objeto sin exigir otra pronunciación.','Si te equivocas, reconoce que no entendiste y dale tiempo.','Anota un ejemplo de algo que le resultó fácil comunicar y otro que costó.']
 }
 function referenceFor(id:number,age:number){
+ if(emotions[id-31])return emotionSources[emotions[id-31].ref]
+ if(speech[id-24])return speechSources[speech[id-24].ref]
  if([0,7,12,13,17,22,23].includes(id))return ['Academia Americana de Pediatría · Habla, comprensión y audición','https://www.healthychildren.org/Spanish/ages-stages/toddler/Paginas/Language-Delay.aspx']
  if(id===14)return ['Academia Americana de Pediatría · Temperamento','https://www.healthychildren.org/Spanish/ages-stages/gradeschool/Paginas/How-to-Understand-Your-Childs-Temperament.aspx']
  if(id===15||id===1)return ['Academia Americana de Pediatría · Berrinches','https://www.healthychildren.org/Spanish/family-life/family-dynamics/communication-discipline/Paginas/temper-tantrums.aspx']
@@ -387,8 +462,21 @@ const headings:Record<number,string>={4:'Le cuesta quedarse dormido',9:'Se despi
 export default function FamilyStart({onExit}:{onExit:()=>void}){
  const [rows,write]=useState<number[][]>([])
  const [step,go]=useState(0)
- const [text,type]=useState('')
- const [tags,mark]=useState<number[]>([])
+ const [notes,writeNotes]=useState<NotesByStep>({})
+ const [confirmed,setConfirmed]=useState<TopicsByStep>({})
+ const tags=Array.from(new Set(Object.values(confirmed).flat()))
+ const text=notes[step]??''
+ const selected=confirmed[step]??[]
+ function changeNote(value:string){
+   writeNotes({...notes,[step]:value})
+   setConfirmed({...confirmed,[step]:[]})
+   answerMore({});pick(null)
+ }
+ function toggleTopic(id:number){
+   setConfirmed({...confirmed,[step]:selected.includes(id)?selected.filter(n=>n!==id):[...selected,id]})
+   answerMore({});pick(null)
+ }
+
  const [history,record]=useState<Entry[]>([])
  const [saved,keep]=useState(recover)
  const [legacy,setLegacy]=useState(false)
@@ -400,11 +488,22 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
  const q=questions[step]
  const choices=rows[step]??[]
  const has=(k:number,v:number)=>!!rows[k]?.includes(v)
- const topics=prioritized(rows,tags)
+ const [added,setAdded]=useState<number[]>([])
+ const lesson=lessons[active-24]
+ const baseTopics=prioritized(rows,tags)
+ const topics=[...baseTopics,...added.filter(id=>!baseTopics.some(t=>t.id===id)).map(id=>({id,why:[lessons[id-24].scene]}))]
  const [detailsById,answerMore]=useState<DetailMap>({})
  const pending=q?undefined:topics.find(item=>clarify[item.id]&&detailsById[item.id]===undefined)?.id
  const card=book[active]
  const found=suggest(text)
+ const topicButton=([id,label]:typeof keywords[number])=><button type="button" key={id} aria-pressed={selected.includes(id)} onClick={()=>toggleTopic(id)}>{selected.includes(id)?'✓ ':''}{label}</button>
+ const canWrite=step>=2&&(!!text.trim()||selected.length>0)
+ function advance(){
+   if(!choices.length&&canWrite){
+     const copy=rows.slice();copy[step]=[otherIndex(step)];write(copy)
+   }
+   say('');go(step+1)
+ }
  const [days,setDays]=useState<WeekDay[]>([])
  const [fromPlan,planning]=useState(false)
  const [choice,pick]=useState<number|null>(null)
@@ -413,13 +512,15 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
  const suggested=topics.find(t=>t.id===today)
  const latest=history.find(e=>e.id===today)
  const previous=days[days.length-1]
+ const stats=summaryOf(days)
+ const [support,markSupport]=useState(-1)
  function visit(id:number,plan=false){
-   planning(plan)
+   markSupport(-1);planning(plan)
    select(id)
    say('')
  }
  function finish(outcome:number){
-   const entry={id:active,outcome,date:new Date().toLocaleDateString('es-PE')}
+   markSupport(-1);const entry:Entry={id:active,outcome,support:outcome===3||support<0?undefined:support,date:new Date().toLocaleDateString('es-PE')}
    record([entry,...history])
    if(fromPlan){
      setDays([...days,entry]);pick(null);visit(-3)
@@ -436,21 +537,72 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
  function home(){onExit();window.setTimeout(()=>{window.location.hash='inicio';window.scrollTo(0,0)},50)}
  if(legacy)return <LegacyGuide onExit={home}/>
  function choose(i:number){
-   const end=q.options.length-1
+   const end=oldEnds[step]
    const copy=rows.slice()
    copy[step]=!q.multi||i===end?[i]:choices.includes(i)?choices.filter(j=>j!==i):[...choices.filter(j=>j!==end),i]
-   if(step===5&&!copy[5].includes(7)){type('');mark([])}
+   if(choices.includes(otherIndex(step))&&!copy[step].includes(otherIndex(step)))changeNote('')
    pick(null);answerMore({});write(copy);say('')
  }
  function saveLocal(){
    if(saved&&!window.confirm('¿Reemplazar la guía guardada en este navegador?'))return
-   try{const data={rows,tags,history,week:days,choice,extraAnswers:detailsById};localStorage.setItem(storage,JSON.stringify(data));keep(data);title.current?.focus();window.scrollTo(0,0);say('Guardado en este navegador. Guarda de nuevo después de cada cambio.')}catch{say('No se pudo guardar. Puedes imprimir la cartilla.')}
+   try{const data={rows,tags,confirmed,history,added,week:days,choice,extraAnswers:detailsById};localStorage.setItem(storage,JSON.stringify(data));keep(data);title.current?.focus();window.scrollTo(0,0);say('Guardado en este navegador. Guarda de nuevo después de cada cambio.')}catch{say('No se pudo guardar. Puedes imprimir la cartilla.')}
  }
  function remove(){
    if(window.confirm('¿Eliminar la copia local de esta versión?'))try{localStorage.removeItem(storage);keep(null);say('Copia eliminada. Vuelve al inicio para cerrar esta guía.')}catch{say('No se pudo borrar la copia.')}
  }
  return <main className={'lp l6'+(big?' lp-big':'')}>
- <style>{`.lp.l6 .weekTabs,.weekActions{display:flex;gap:8px;flex-wrap:wrap;margin:1em 0}
+ <style>{`
+.l6 .lumiOpen{border-radius:16px;background:#edf7f3;padding:8px 18px;margin:16px 0;overflow-wrap:anywhere}
+.l6 .lumiOpen textarea{background:white;border:1px solid #62867e;border-radius:12px;font:inherit;display:block;width:100%;padding:12px;margin:10px 0;resize:vertical;color:#163e39}
+.l6 .lumiOpen summary{cursor:pointer;color:#105953}
+@media print{.lp.l6 .lumiOpen{display:none!important}}
+.l6 .board13>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.l6 .board13 figure{margin:0;padding:16px 6px;text-align:center;font-weight:700;border:2px solid #48827a;border-radius:14px;display:grid;align-content:center;min-height:6em}
+.l6 .board13 img{width:100%;max-width:160px;margin:auto}
+@media print{
+ .print13 .lp.l6 .lp-box>:not(.board13),.print13 .lp.l6 .board13 p{display:none!important}
+ .print13 .lp.l6 .board13 figure{height:88mm;font-size:16pt;break-inside:avoid}
+ .print13 .lp.l6 .board13 img{max-width:58mm}
+ .print13 .lp.l6 .board13 h2{margin:0}
+}
+
+.l6 .safe13{background:#fff1df;border-left:4px solid #a84f26;padding:10px 18px;border-radius:8px;margin-bottom:20px}.l6 .safe13 summary{color:#793918}
+
+.l6 .shelf12{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.lp.l6 .shelf12 button,.l6 .lesson12{display:flex;align-items:center;gap:16px;background:#f5f8f6;border:1px solid #c9ded7;border-radius:16px;padding:18px;color:#153c41;text-align:left;text-decoration:none;line-height:1.4}
+.lp.l6 .shelf12 button:hover{border-color:#10685f;background:#e6f4ee}
+.l6 .shelf12 small{margin-top:8px}
+.l6 .shelf12 img{width:23%;height:auto}
+.l6 .lesson12 img{width:30%;height:auto}
+.l6 .lesson12 h2{margin:.4em 0}
+.l6 .library12{margin-top:22px}
+@media(max-width:580px){.l6 .lesson12{display:block}.l6 .lesson12 img{width:48%;margin:auto}}
+@media print{.l6 .library12{display:none}.l6 .lesson12{break-inside:avoid}}
+.l6 .cover11{display:flex;align-items:center;gap:16px;margin:20px 0}
+.l6 .cover11 h2{margin:.25em 0}
+.l6 .cover11 img{width:26%;max-width:164px;height:auto}
+.l6 .numbers11{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:10px;margin:18px 0}
+.numbers11 div{background:#e5f4ef;padding:16px;border-radius:16px;font-size:.9em}
+.numbers11 div:nth-child(2){background:#fdf0dc}
+.numbers11 div:nth-child(3){background:#eef0fb}
+.numbers11 strong{display:block;font-size:2em;line-height:1.2;color:#163e39}
+.l6 .bar11{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0}
+.bar11 meter{flex:1;min-width:60px;height:1.4em;accent-color:#10685f}
+.l6 .report11 button{margin-top:20px}
+.l6 .assist11{border:0;padding:0;margin:0 0 20px;min-width:0}
+.assist11 legend{font-weight:700;margin-bottom:10px}
+.l6 .assist11 label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:6px 12px;background:white;border-radius:12px;margin:4px;border:1px solid #abc6bf}
+.assist11 input{accent-color:#10685f;width:1.2em;height:1.2em}
+@media print{
+ .lp.l6 .lp-box:has(.report11)>:not(.report11){display:none!important}
+ .lp.l6 .onlyScreen11{display:none!important}
+ .lp.l6 .report11{font-size:10.5pt}
+ .report11 .weekRow{padding:6px 0}
+ .report11 .weekRow p{margin:0}
+ .report11 .numbers11 div{border:1px solid #9cbab3}
+ .report11 meter{display:none}
+}
+.lp.l6 .weekTabs,.weekActions{display:flex;gap:8px;flex-wrap:wrap;margin:1em 0}
 .lp.l6 .weekTabs button,.lp.l6 .weekActions button{flex:1 1 8em;background:#eff5f3;border-radius:12px;padding:10px;text-decoration:none}
 .lp.l6 .weekTabs button[aria-current]{background:#125e56;color:white}
 .weekStrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:1.3em 0}
@@ -526,10 +678,10 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
 @media print{.lp.l6{padding:0;background:white;font-size:11pt}.lp.l6 .lp-box{border:none;box-shadow:none;padding:0}.lp.l6 :is(.lp-top,.l6-foot,.l6-screen,button){display:none!important}.l6 .notes7,.l6 .l6-grid{display:block}.lp.l6 :is(.l6-line,.l6-lead,article,li,blockquote){break-inside:avoid;margin-bottom:12pt}.l6 h2{break-after:avoid}.l6 ol li:before{color:black;border:1px solid}}
 `}</style>
  <div className="lp-top"><button aria-label="Lumi, volver al inicio" onClick={home}><strong>lumi<span>.</span></strong></button><button onClick={()=>size(!big)}>{big?'Texto normal':'A+ Texto grande'}</button><button onClick={home}>Ir al inicio</button></div>
- <section className="lp-box">
- {step===0&&saved&&<div className="lp-note"><button className="lp-go" onClick={()=>{answerMore(saved.extraAnswers??{});write(saved.rows);mark(saved.tags);record(saved.history);setDays(restoreWeek(saved.week));pick(typeof saved.choice==='number'&&prioritized(saved.rows,saved.tags).some(t=>t.id===saved.choice)?saved.choice:null);type('');go(questions.length);say('Guía recuperada. Por privacidad no guardamos el texto libre.')}}>Continuar mi guía</button><button onClick={remove}>Borrar copia</button></div>}
+ <section className="lp-box" key={'lumi-step-'+step+'-'+(pending??'base')}>
+ {step===0&&saved&&<div className="lp-note"><button className="lp-go" onClick={()=>{answerMore(saved.extraAnswers??{});write(saved.rows);setConfirmed(confirmedFor(saved.confirmed,saved.tags));writeNotes({});record(saved.history);setAdded(chosenSpeech(saved.added));setDays(restoreWeek(saved.week));pick(typeof saved.choice==='number'&&(chosenSpeech(saved.added).includes(saved.choice)||prioritized(saved.rows,saved.tags).some(t=>t.id===saved.choice))?saved.choice:null);go(questions.length);visit(saved.week?-3:-1);say('Guía recuperada. Por privacidad no guardamos el texto libre.')}}>{saved.week?(restoreWeek(saved.week).length===7?'Ver mi semana terminada':'Continuar en el día '+(restoreWeek(saved.week).length+1)):'Continuar mi guía'}</button><button onClick={remove}>Borrar copia</button></div>}
  {step===0&&hasOld&&<button onClick={()=>setLegacy(true)}>Abrir mi plan anterior (v0.4)</button>}
- {q&&<><small>Pregunta {step+1} de {questions.length}</small><progress max={questions.length} value={step+1} aria-label="Avance"/></>}
+ {q&&<><small>{'Pregunta '+(step+1)+' de '+questions.length}</small><progress max={questions.length} value={step+1} aria-label="Avance"/></>}
  <h1 ref={title} tabIndex={-1}>{q?q.title:pending!==undefined?clarify[pending][0]:card?card[0]:active===-3?'Mi plan semanal':active===-4?'Mis avances':active===-2?'Cartillas para tu familia':'¿Qué puede estar pasando?'}</h1>
  {msg&&<div role="status" className="lp-alt">{msg}</div>}
  {step===0&&<LumiAudio track="Cuestionario" />}
@@ -539,13 +691,22 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
  {step>=5&&has(5,5)&&<aside>Si hay dolor o llanto inconsolable o muy distinto al habitual, busca atención médica urgente.</aside>}
  {step>=8&&has(8,2)&&<aside>Ronquidos intensos, atragantamientos o pausas al respirar durante el sueño requieren evaluación médica pronta.</aside>}
   {q?<><QuestionAudio code={'P'+String(step+1).padStart(2,'0')}/><p>{q.multi?'Marca todas las que hayas visto, aunque pasen en días distintos.':'Elige una opción.'}</p>
- <div className="lp-list">{q.options.map((label,i)=><button key={i} aria-pressed={choices.includes(i)} onClick={()=>choose(i)}><span aria-hidden="true">{choices.includes(i)?'✓':q.multi?'□':'○'}</span>{label}</button>)}</div>
- {q.other&&choices.includes(7)&&<div className="lp-note"><label>¿Qué pasaba justo antes? Evita nombres o datos personales.
- <textarea className="block w-full rounded-xl border bg-white p-3" rows={3} maxLength={450} value={text} placeholder="Por ejemplo, llora cuando prendo la licuadora" onChange={e=>{type(e.target.value);mark([])}}/></label>
- <p>El texto queda solo en esta sesión y no se guarda. Buscamos palabras, sin evaluar urgencias ni deducir causas.</p>
- {found.length>0?<><b>¿Alguno de estos temas encaja? Marca solo los que correspondan.</b><div className="lp-list">{found.map(([i,label])=><button key={i} aria-pressed={tags.includes(i)} onClick={()=>mark(tags.includes(i)?tags.filter(j=>j!==i):[...tags,i])}>{tags.includes(i)?'✓ ':''}{label}</button>)}</div></>:text.trim()&&<p>No reconozco un tema concreto. Puedes continuar con la cartilla de llanto.</p>}</div>}
+ <div className="lp-list">{q.options.map((label,i)=><button key={step+'-'+i} aria-pressed={choices.includes(i)} onClick={()=>choose(i)}><span aria-hidden="true">{choices.includes(i)?'✓':q.multi?'□':'○'}</span><span>{label}</span></button>)}</div>
+ <details className="lumiOpen" key={step} open={choices.includes(otherIndex(step))||!!text||selected.length>0}>
+ <summary>{step<2?'Añadir un comentario a mi respuesta':'Contarlo con mis palabras'}</summary>
+ <label htmlFor="lumi-note">¿Qué sucede? Puedes contar un ejemplo, sin nombres ni datos personales.</label>
+ <textarea id="lumi-note" autoComplete="off" rows={4} maxLength={450} value={text} placeholder="Por ejemplo, se tapa los oídos cuando uso la licuadora." onChange={e=>changeNote(e.target.value)}/>
+ <small>{text.length} / 450 · Solo durante esta sesión. El texto queda fuera del PDF y de la copia guardada.</small>
+ <p>Buscamos palabras en este dispositivo. Solo se agregan los temas que marques. Este campo no evalúa urgencias ni identifica diagnósticos.</p>
+ {step<2&&<p>Marca también una respuesta de arriba. Si tienes dudas sobre habilidades que perdió, puedes elegir «Tengo dudas».</p>}
+ {text.trim()&&step>=2&&!choices.length&&<p>Puedes continuar solo con tu texto.</p>}
+ {text.trim()&&!found.length&&<p role="status">No encontré una coincidencia clara. Puedes seguir o elegir un tema de la lista.</p>}
+ {(found.length>0||selected.length>0)&&<><strong>¿Alguno describe lo que pasa?</strong><div className="lp-list">{keywords.filter(k=>found.includes(k)||selected.includes(k[0])).map(topicButton)}</div></>}
+ <details><summary>Buscar entre todos los temas</summary><div className="lp-list">{keywords.filter(k=>!found.includes(k)&&!selected.includes(k[0])).map(topicButton)}</div></details>
+ {(text||selected.length>0)&&<button type="button" onClick={()=>changeNote('')}>Borrar comentario y temas de esta pregunta</button>}
+ </details>
  {step===0&&has(0,4)&&<p>Esta versión cubre de 1 a 9 años. Puedes volver al inicio para explorar las áreas.</p>}
- <div className="lp-nav">{step>0&&<button onClick={()=>go(step-1)}>Volver</button>}<button className="lp-go" disabled={!choices.length||(step===0&&has(0,4))} onClick={()=>{say('');go(step+1)}}>{step===questions.length-1?'Continuar':'Continuar →'}</button></div></>:
+ <div className="lp-nav">{step>0&&<button onClick={()=>go(step-1)}>Volver</button>}<button className="lp-go" disabled={(!choices.length&&!canWrite)||(step===0&&has(0,4))} onClick={advance}>{step===questions.length-1?'Continuar':'Continuar →'}</button></div></>:
  <>
  {pending!==undefined?<><QuestionAudio code={'A'+String(pending).padStart(2,'0')}/><p>Elige lo que hayas visto. Si no lo sabes, puedes decirlo sin tener que hacer una prueba.</p>
  <div className="lp-list">{clarify[pending].slice(1).map((label,i)=><button key={label} onClick={()=>answerMore({...detailsById,[pending]:i})}>{label}</button>)}</div>
@@ -555,7 +716,10 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
  {['Mi informe','Cartillas','Mi semana','Mis avances'].map((label,i)=><button type="button" key={label} aria-current={active===-1-i?'page':undefined} onClick={()=>visit(-1-i)}>{label}</button>)}
  </nav>}
  {active===-3&&<>
- <p>Una propuesta para siete días. Puedes parar y volver cuando quieras. Cada vez que registres una actividad o un descanso, pasarás al día siguiente.</p>
+ <div className="cover11"><div><small>Tu guía de siete días</small><h2>{days.length===7?'Semana terminada':'Día '+(days.length+1)+' de 7'}</h2><p> Puedes parar y volver cuando quieras. Cada vez que registres una actividad o un descanso, pasarás al día siguiente.</p></div><img src={import.meta.env.BASE_URL+'images/semana/'+(previous==='rest'?'pausa':'semana')+'.webp'} alt="" onError={e=>{e.currentTarget.hidden=true}} key={previous==='rest'?'pausa':'semana'}/></div>
+ {previous&&previous!=='rest'&&<div className="tip7"><strong>Último registro · {book[previous.id][0]}</strong><p>{feedback[previous.outcome]}{supportOf(previous)&&' · '+supportOf(previous)}</p>{days.length<7&&choice===null&&history.find(e=>e.id===previous.id)?.outcome===previous.outcome&&<p>{changesAfter(previous)}</p>}</div>}
+ {days.length>0&&<div className="weekActions"><button onClick={()=>visit(-4)}>Ver resumen semanal</button><button onClick={saveLocal}>Guardar en este navegador</button></div>}
+ {days.length>0&&<small>La copia incluye respuestas y registros sin cifrar. Evita guardarla en equipos compartidos.</small>}
  <div className="weekStrip">{Array.from({length:7},(_,i)=><span key={i} aria-current={i===days.length?'step':undefined}>{i+1}<b>{days[i]==='rest'?'Pausa':days[i]?'Listo':i===days.length?'Hoy':'·'}</b></span>)}</div>
  {days.length<7?<>
  {suggested?<section className="l6-lead">
@@ -563,7 +727,7 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
  <div><small>Día {days.length+1} de 7 · {names[art[today]]}</small>
  <h2>{book[today][0]}</h2>
  <p>{suggested.why.join(' · ')}</p>
- <p>{latest?follow[latest.outcome]:book[today][1]}</p>
+ <p>{latest?follow[latest.outcome]:book[today][1]}</p>{latest&&supportOf(latest)&&<p>La última vez anotaste «{supportOf(latest)}».</p>}
  <button className="lp-go" onClick={()=>visit(today,true)}>Abrir la actividad de hoy</button></div>
  </section>:<aside>Hoy dejamos las actividades que causaron malestar en pausa. Puedes descansar y volver a revisar lo ocurrido en Mis avances.</aside>}
  <div className="weekActions">
@@ -583,41 +747,86 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
  })}
  </>}
  {active===-4&&<>
- <p>Estas son tus observaciones, sin notas ni puntuaciones. Los descansos se ven en Mi semana.</p>
+  <section className="report11">
+ <div className="cover11"><div><small>Registro familiar · Semana actual</small><h2>Así nos fue</h2>
+ <p>Este resumen reúne lo que anotaste en Mi semana. Las actividades abiertas desde Cartillas se ven en el historial.</p></div>
+ <img src={import.meta.env.BASE_URL+'images/semana/resumen.webp'} alt="" onError={e=>{e.currentTarget.hidden=true}}/></div>
+ <div className="numbers11">{[[stats.attempts,'Con actividad'],[stats.rests,'Descansos'],[stats.skipped,'Sin probar']].map(([value,label])=><div key={label}><strong>{value}</strong>{label}</div>)}</div>
+ {stats.counts.length>0&&<><h2>Qué pareció ayudar</h2>{stats.counts.map(item=><div className="bar11" key={item.label}><span>{item.label}</span><meter min={0} max={Math.max(stats.attempts,1)} value={item.n} aria-label={item.label}/><b>{item.n} de {stats.attempts}</b></div>)}</>}
+ {days.map((d,i)=><div className="weekRow" key={i}><b>Día {i+1}</b><div>{d==='rest'?'Descanso':<><strong>{book[d.id][0]}</strong><small>{d.date} · {feedback[d.outcome]}</small>{supportOf(d)&&<p>Ayuda observada · {supportOf(d)}</p>}</>}</div></div>)}
+ {days.length===0?<p>Abre Mi semana y registra una actividad o un descanso para comenzar.</p>:<button className="lp-go" onClick={()=>window.print()}>Imprimir resumen o guardar PDF</button>}
+ <p>Solo incluye la semana actual. Revisa dónde guardas el archivo si compartes el dispositivo.</p>
+ </section>
+ <div className="onlyScreen11"><h2>Historial de actividades</h2>
+
  {!history.length&&<p>Cuando abras una cartilla, elige una respuesta en «¿Cómo les fue?» para guardarla en este historial.</p>}
- {history.map((e,i)=><div className="weekRow" key={i}><b>{e.date}</b><div><strong>{book[e.id][0]}</strong><small>{feedback[e.outcome]}</small><p>{follow[e.outcome]}</p></div></div>)}
- <button className="lp-go" onClick={()=>visit(-3)}>Ir a mi semana</button>
+ {history.map((e,i)=><div className="weekRow" key={i}><b>{e.date}</b><div><strong>{book[e.id][0]}</strong><small>{feedback[e.outcome]}{supportOf(e)&&" · "+supportOf(e)}</small><p>{follow[e.outcome]}</p></div></div>)}
+ <button className="lp-go" onClick={()=>visit(-3)}>Ir a mi semana</button></div>
  </>}
  {active===-1&&<>
 <LumiAudio track="Resultados" />
  <div className="l6-lead"><img src={import.meta.env.BASE_URL+'images/categories/'+images[art[topics[0].id]]+'.png'} alt="" onError={e=>{e.currentTarget.hidden=true}}/><div><small>{questions[0].options[rows[0][0]]} · {questions[10].options[rows[10][0]]}</small>
  <h2>{has(11,2)?'El descanso merece atención':has(11,0)?'Hacerse entender le está costando':has(11,1)?'Participar en juegos o salidas le cuesta':has(11,3)?'Hay momentos del día que le cuestan':'Lo que sabemos hasta ahora'}</h2>
  <p>{has(11,2)&&has(8,0)?'Mencionaste que le cuesta dormirse y que eso afecta su descanso. Conviene distinguir lo que ocurre al dejar de jugar de lo que pasa una vez en la cama.':rows[11].map(i=>questions[11].options[i]).join(' · ')+'.'} {has(11,2)&&has(6,3)&&'Ambas dificultades pueden coincidir, pero aún no sabemos si una provoca la otra.'}</p></div></div>
+ {Object.values(notes).some(t=>t.trim())&&<details className="lumiOpen"><summary>Lo que escribiste · Solo en esta sesión</summary>{questions.map((item,i)=>notes[i]?.trim()?<div key={i}><b>{item.title}</b><p>{notes[i]}</p><button onClick={()=>{select(-1);go(i);say('')}}>Editar esta respuesta</button></div>:null)}</details>}
  <p className="intro7"><b>¿Esto significa que tiene autismo o TDAH?</b> Estas respuestas no permiten confirmarlo ni descartarlo. Para entender qué ocurre importan su edad, cómo ha cambiado con el tiempo y qué sucede en distintos lugares.</p>
  <div className="facts7"><p><b>Dónde lo notas</b>{rows[9].map(i=>questions[9].options[i]).join(' · ')}.</p>
  <p><b>Cómo te comunica lo que quiere</b>{rows[2].map(i=>questions[2].options[i]).join(' · ')}.</p></div>
  {has(4,1)&&has(4,0)&&<p>A veces mira tranquilo y otras se asusta. Es importante distinguir cuándo disfruta observando y cuándo realmente necesita alejarse.</p>}
  {has(3,0)&&has(5,1)&&<p>Cuando no logra hacerse entender también aparece el llanto. La frustración podría influir, pero no explica necesariamente todos los episodios.</p>}
  {has(3,2)&&has(4,0)&&<p>Que hable más en casa y se asuste con otros niños invita a comparar lugares y personas. No basta para atribuirlo a timidez.</p>}
- <h2>Lo que notas en su día a día</h2><div className="notes7">{topics.map(({id,why})=><section className="l6-line" key={id}><div className="topic7"><img alt="" loading="lazy" src={import.meta.env.BASE_URL+'images/categories/'+images[art[id]]+'.png'} onError={e=>{e.currentTarget.hidden=true}}/><div><span className="label7">{names[art[id]]}</span><h2>{headings[id]??book[id][0]}</h2></div></div><small>{why.join(' · ')}</small>
+ <h2>Lo que notas en su día a día</h2><div className="notes7">{baseTopics.map(({id,why})=><section className="l6-line" key={id}><div className="topic7"><img alt="" loading="lazy" src={import.meta.env.BASE_URL+'images/categories/'+images[art[id]]+'.png'} onError={e=>{e.currentTarget.hidden=true}}/><div><span className="label7">{names[art[id]]}</span><h2>{headings[id]??book[id][0]}</h2></div></div><small>{why.join(' · ')}</small>
  <p>{meanings[id]}</p>{adjust[id]&&<p>{adjust[id][detailsById[id]]}</p>}</section>)}
  </div><h2>Qué conviene consultar</h2>
  {rows[3].some(i=>i<4)&&<p>Por lo que cuentas del habla o la comprensión, pide una revisión del lenguaje y la audición. Puedes solicitarla desde ahora.</p>}
- <p>{has(10,2)||!has(11,4)?'Como se repite con frecuencia o afecta su día, pide una evaluación de desarrollo en tu centro de salud.':'Si te preocupa su desarrollo, puedes pedir una evaluación aunque la dificultad sea ocasional.'} {has(12,0)?'Comparte lo que ha cambiado con el equipo que ya lo atiende.':has(12,1)?'Si ya tienes una cita, lleva este resumen. En caso de empeoramiento pide que adelanten la atención.':'Lleva un ejemplo de lo que pasó antes, qué hizo el niño y qué lo ayudó.'}</p>
+ <p>{has(10,2)||rows[11].some(i=>i<4)?'Como se repite con frecuencia o afecta su día, pide una evaluación de desarrollo en tu centro de salud.':'Si te preocupa su desarrollo, puedes pedir una evaluación aunque la dificultad sea ocasional.'} {has(12,0)?'Comparte lo que ha cambiado con el equipo que ya lo atiende.':has(12,1)?'Si ya tienes una cita, lleva este resumen. En caso de empeoramiento pide que adelanten la atención.':'Lleva un ejemplo de lo que pasó antes, qué hizo el niño y qué lo ayudó.'}</p>
  <p>Esta guía familiar está en revisión. No sustituye una evaluación. Mientras consigues atención puedes consultar las cartillas gratuitas.</p>
- <div className="l6-action"><button className="lp-go" onClick={()=>visit(-3)}>Ver mi plan semanal</button><button className="lp-go" onClick={()=>select(-2)}>Ver mis cartillas ({topics.length})</button><button onClick={()=>{answerMore({});go(0);say('')}}>Revisar mis respuestas</button></div>
+ <div className="l6-action"><button className="lp-go" onClick={()=>visit(-3)}>Ver mi plan semanal</button><button className="lp-go" onClick={()=>select(-2)}>Explorar cartillas y lenguaje</button><button onClick={()=>{answerMore({});go(0);say('')}}>Revisar mis respuestas</button></div>
  </>}
  {active===-2&&<>
  <button onClick={()=>select(-1)}>← Volver a la explicación</button>
- <p>Empieza con una situación que reconozcas. Mostramos primero las que coinciden con lo que afecta su día. El orden no indica gravedad.</p>
+ <section className="library12">
+ <h2>Emociones y momentos difíciles</h2>
+ <details className="safe13"><summary>Si hay golpes o mordidas · Ver cómo protegerlos</summary>
+ <p><strong>Si hay peligro inmediato que no puedes controlar, una lesión grave o sangrado que no se detiene, llama ahora al servicio de emergencias de tu zona.</strong></p>
+ <ol><li>Interrumpe el juego. Separa a los niños con calma si es seguro, retira objetos peligrosos y pide apoyo a otro adulto. Mantén a todos bajo supervisión.</li>
+ <li>Atiende a quien se lastimó. Si una mordida humana rompió la piel, lava la herida con agua y jabón, cúbrela con un apósito limpio y busca atención médica urgente.</li>
+ <li>Usa pocas palabras. «No voy a dejar que se hagan daño. Vamos a parar». Evita gritar, golpear o morder de vuelta.</li></ol>
+ <p>Cuando todos estén seguros y tranquilos, observa qué pasó antes. Si se repite, hay lesiones o temes por su seguridad, pide ayuda profesional. No recrees la situación.</p>
+ <a href={emotionSources[1][1]} target="_blank" rel="noreferrer">Academia Americana de Pediatría</a> · <a href="https://www.nhs.uk/conditions/animal-and-human-bites/" target="_blank" rel="noreferrer">NHS · Mordidas</a></details>
+ <p>Elige una situación cotidiana. Lee la cartilla antes de empezar y detenla si aparece malestar.</p>
+ <div className="shelf12">{emotions.map((item,i)=><button key={item.file} onClick={()=>visit(i+31)}><img loading="lazy" src={import.meta.env.BASE_URL+'images/emociones/'+item.file+'.webp'} alt="" onError={e=>{e.currentTarget.hidden=true}}/><span>{item.scene}<small>{added.includes(i+31)?'En mi semana · ':''}{item.title} →</small></span></button>)}</div>
+ </section>
+ <section className="board13">
+ <h2>¿Qué necesitas?</h2>
+ <p>Muéstrale las tarjetas cuando esté tranquilo. Señala una mientras dices la frase. Puede señalar, mirar o usar su forma habitual de responder. Confirma su elección y respétala. No hace falta que elija.</p>
+ <div>{[['ayudame','Ayúdame'],['descanso','Necesito una pausa'],['cerca','Quédate conmigo'],['espacio','Dame espacio']].map(([file,label])=><figure key={file}><img src={import.meta.env.BASE_URL+'images/emociones/'+file+'.webp'} alt="" onError={e=>{e.currentTarget.hidden=true}}/><figcaption>{label}</figcaption></figure>)}</div>
+ <button className="lp-go" onClick={()=>{const el=document.documentElement;el.classList.add('print13');try{window.print()}finally{el.classList.remove('print13')}}}>Imprimir estas cuatro tarjetas</button>
+ </section>
+ <section className="library12"><small>Comunicación y lenguaje</small><h2>¿Te resulta familiar alguna de estas situaciones?</h2>
+ <p>Explora las que quieras. Solo se suman a la semana si tú lo eliges. Tu informe se mantiene igual.</p>
+ <div className="shelf12">{speech.map((item,i)=><button key={item.file} onClick={()=>visit(i+24)}><img loading="lazy" src={import.meta.env.BASE_URL+'images/comunicacion/'+item.file+'.webp'} alt="" onError={e=>{e.currentTarget.hidden=true}}/><span>{item.scene}<small>{added.includes(i+24)?'En mi semana · ':''}{item.title} →</small></span></button>)}</div></section>
+ <h2>Cartillas de tu guía</h2><p>Empieza con una situación que reconozcas. Mostramos primero las que coinciden con lo que afecta su día. El orden no indica gravedad.</p>
  <div className="l6-grid">{topics.map(({id,why})=><article key={id}><img width="142" height="128" src={import.meta.env.BASE_URL+'images/categories/'+images[art[id]]+'.png'} alt="" onError={e=>{e.currentTarget.hidden=true}}/><h2>{book[id][0]}</h2><p>{why.join(' · ')}</p><button className="lp-go" onClick={()=>{visit(id)}}>{history.some(e=>e.id===id)?'Retomar cartilla':'Abrir cartilla'}</button></article>)}</div></>}
  {card&&<>
  <button onClick={()=>visit(fromPlan?-3:-2)}>{fromPlan?'Volver a mi semana':'← Mis cartillas'}</button>
  <div className="l6-lead"><img width="130" height="130" alt="" src={import.meta.env.BASE_URL+'images/categories/'+images[art[active]]+'.png'} onError={e=>{e.currentTarget.hidden=true}}/><div><small>{names[art[active]]}</small><h2>{coaching[active]?.[0]??'En casa, paso a paso'}</h2><p>{coaching[active]?.[1]??meanings[active]}</p></div></div>
- <div className="practice7">{adjust[active]&&<p>{adjust[active][detailsById[active]]}</p>}
+ <div className="practice7">
+ {lesson&&<section className="lesson12">
+ <img key={lesson.file} src={import.meta.env.BASE_URL+(active>=31?'images/emociones/':'images/comunicacion/')+lesson.file+'.webp'} alt="" onError={e=>{e.currentTarget.hidden=true}}/>
+ <div><small>{lesson.scene}</small><h2>Qué necesitas</h2><p>{lesson.materials}</p>
+ {!fromPlan&&<button className="lp-go" onClick={()=>{
+ const removeLesson=added.includes(active)
+ setAdded(removeLesson?added.filter(id=>id!==active):[...added,active])
+ if(removeLesson&&choice===active)pick(null)
+ if(!removeLesson&&days.length<7&&last?.outcome!==2)pick(active)
+ visit(-3)
+ say((removeLesson?'Cartilla retirada. Se mantienen los registros.':last?.outcome===2?'Cartilla añadida, en pausa por el último registro de malestar.':days.length===7?'Cartilla añadida para la próxima semana.':'Cartilla elegida para hoy. No se ha registrado la actividad todavía.')+' Guarda para conservar el cambio.')
+ }}>{added.includes(active)?'Quitar de mi semana':'Añadir a mi semana'}</button>}</div></section>}
+ {adjust[active]&&<p>{adjust[active][detailsById[active]]}</p>}
  {last&&<aside>Última vez · {feedback[last.outcome]}. {follow[last.outcome]}</aside>}
  <h2>Antes de empezar</h2><p>{ages[rows[0][0]]} {has(2,0)?'Acepta tanto los gestos como las palabras.':has(2,4)?'Deja su comunicador al alcance.':'Dale tiempo para responder a su manera.'}</p>
- <h2>Paso a paso</h2><ol><li>{card[1]}</li><li>{card[2]}</li>{coaching[active]&&<li>{coaching[active][2]}</li>}</ol>
+ <h2>Paso a paso</h2><ol><li>{card[1]}</li><li>{card[2]}</li>{lesson&&<li>{lesson.steps[2]}</li>}{coaching[active]&&<li>{coaching[active][2]}</li>}</ol>
  <blockquote><small>Puedes decirle</small>«{examples[active]}»</blockquote>
  <div className="tip7"><h2>Si le cuesta</h2><p>{card[3]}</p>{coaching[active]&&<p>{coaching[active][3]}</p>}
  <p>Si muestra malestar, detente. No provoques la situación para ponerlo a prueba.</p>
@@ -626,7 +835,7 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
  <p><a href={referenceFor(active,rows[0][0])[1]} target="_blank" rel="noreferrer">{referenceFor(active,rows[0][0])[0]}</a></p>
  {art[active]===4&&rows[0][0]>=2&&<p>Como referencia, <a target="_blank" rel="noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/36414853/">Sleeping Sound</a> estudió a niños autistas de 5 a 13 años con problemas de sueño. Esta cartilla no reproduce ese tratamiento.</p>}
  <p>Material educativo en revisión. No sustituye una consulta.</p>
- </div><div className="l6-screen"><h2>¿Cómo les fue?</h2><div className="lp-list">{feedback.map((label,i)=><button key={i} onClick={()=>finish(i)}>{label}</button>)}</div>
+ </div><div className="l6-screen"><fieldset className="assist11"><legend>¿Qué pareció ayudar? Elige una opción si lo sabes.</legend>{supports.map((label,i)=><label key={label}><input type="radio" name="ayuda11" checked={support===i} onChange={()=>markSupport(i)}/>{label}</label>)}<label><input type="radio" name="ayuda11" checked={support===-1} onChange={()=>markSupport(-1)}/>Sin indicar</label></fieldset><h2>¿Cómo les fue?</h2><p>Al elegir una respuesta se registra la actividad. Si no pudieron probarla, se omitirá la ayuda marcada.</p><div className="lp-list">{feedback.map((label,i)=><button key={i} onClick={()=>finish(i)}>{label}</button>)}</div>
  <button onClick={()=>visit(fromPlan?-3:-2)}>{fromPlan?'Volver a mi semana':'Volver a mis cartillas'}</button></div></>}
  <div className="l6-foot">{history.length>0&&<details><summary>Mis registros ({history.length})</summary>{history.map((e,i)=><p key={i}>{e.date} · {book[e.id][0]} · {feedback[e.outcome]}</p>)}</details>}
  <p>Guía educativa en revisión. Fuentes generales: <a href={source} target="_blank" rel="noreferrer">OMS (2 a 9 años)</a> · <a href={nice} target="_blank" rel="noreferrer">NICE</a> · <a href="https://www.healthychildren.org/Spanish/ages-stages/toddler/Paginas/Language-Delay.aspx" target="_blank" rel="noreferrer">Pediatría y lenguaje</a>.</p>
