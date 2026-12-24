@@ -311,29 +311,44 @@ const art=[0,1,2,3,4,5,5,0,1,4,3,2,0,0,2,1,3,0,5,3,1,2,0,0]
 const examples=['¿Pelota o cuento?','Primero guardamos y después salimos.','Voy a jugar aquí a tu lado.','¿Quieres que te ayude con la manga?','Ahora pijama y luego cuento.','¿Me ayudas?','Esto puede esperar.','Podemos parar.','Hay mucho ruido. Podemos salir.','Estoy aquí contigo.','Este va aquí.','¿Otra vez?','Auto rojo.','¿Me muestras cuál?','Podemos mirar desde aquí.','Estoy aquí. No tienes que hablar ahora.','¿Lo hacemos juntos?','Puedes señalar si quieres.','Te acompaño.','Vamos a secarnos.','Volveré después de la merienda.','Mira cómo rueda.','¿Te ayudo?','Aquí están tus zapatos.']
 lessons.forEach((x,i)=>{art.push(i<7?0:1);examples.push(x.phrase);meanings.push(x.why)})
 const keywords:[number,string,RegExp][]=[
+ [31,'Llanto al recibir una corrección',/corrigen|le llamo la atencion|lo reganan|le dicen que no/],
+ [35,'Cambios de planes',/cambian los planes|cambio de planes|cambio de rutina|imprevisto/],
+ [36,'Frustración al hacer una tarea',/no le sale|no puede hacerlo|se frustra al intentar/],
+ [24,'Comunicarse sin palabras',/no habla nada|no usa (?:ninguna )?palabra|no dice nada|sin palabras/],
+ [7,'Pedir una pausa',/necesita espacio|necesita una pausa|quiere descansar/],
+ [21,'Cambia de juego rápidamente',/no se concentra|cambia de juego|se distrae|cambia muy rapido de juego/],
  [27,'Repite palabras o frases',/repite|ecolalia|imita frases/],
- [30,'Frustración al comunicarse',/se frustra cuando|se desespera cuando/],
+ [30,'Frustración al comunicarse',/se (?:frustra|desespera) (?:cuando|porque) no (?:le|lo|la) entend/],
  [8,'Molestia con sonidos',/\b(ruidos?|licuadora|aspiradora|gritos?|cohetes?|musica|secadora|tapa (los )?oidos|bocina|sonidos?)\b/],
  [14,'Estar cerca de otros niños',/otros ninos|otros chicos|companeros|recreo|se esconde|miedo a los ninos/],
  [20,'Despedirse o separarse',/separar|separacion|desped|cuando me voy|dejo en el nido|se queda sin mi/],
- [9,'Volver a dormir tras despertarse',/despierta|despertares|desvelo|madrugada/],
+ [9,'Volver a dormir tras despertarse',/se levanta de noche|se levanta varias veces|despierta|despertares|desvelo|madrugada/],
  [4,'Conciliar el sueño',/no (se )?duerme|dormirse|acostarse|le cuesta dormir|insomnio/],
  [19,'Lavarse o bañarse',/banarse|banarlo|lavar|ducha|lavarse|cepill/],
  [1,'Pasar de una actividad a otra',/termina|apago|apagar|cambio de|cambios|dejar de jugar|cambiar de/],
  [13,'Entender lo que dice',/no (le |lo |la |se )?entiend[oae]|pronuncia|habla poco claro|no (le |lo |la )?entendemos/],
- [12,'Expresarse con pocas palabras',/pocas palabras|no habla|no dice|no usa palabras|solo dice|habla muy poco/],
- [17,'Hablar menos fuera de casa',/solo habla en casa|se queda callad|fuera de casa no habla|en (el colegio|el nido|la escuela) no habla/],
- [0,'Pedir con gestos o señalar',/de la mano|senala|apunta con|gestos|me lleva|no logra pedir/],
+ [12,'Expresarse con pocas palabras',/pocas palabras|palabras sueltas|una que otra palabra|no habla|no dice|no usa palabras|solo dice|habla muy poco/],
+ [17,'Habla más en unas situaciones que en otras',/habla (?:solamente |solo )?cuando quiere|no habla (?:en|fuera|con)|solo habla en casa|se queda callad|fuera de casa no habla|en (el colegio|el nido|la escuela) no habla/],
+ [0,'Pedir con gestos o señalar',/jala (?:mi |la )?mano|me agarra|de la mano|senala|apunta con|gestos|me lleva|no logra pedir/],
  [3,'Vestirse o ponerse zapatos',/ropa|zapatos?|vestir|camiseta|medias|pantalon/],
  [15,'Acompañar el llanto',/llora|llanto|berrinche|pataleta|se angustia/],
  [22,'Pedir ayuda',/pedir ayuda|pide ayuda|cuando no le sale/],
  [10,'Guardar juguetes',/guardar (los |sus )?juguetes|recoger (los |sus )?juguetes/],
  [2,'Compartir el juego',/juega sol|jugar sol|compartir|turnos/],
- [23,'Audición o comprensión',/parece no oir|no escucha|no responde a su nombre|no oye/],
+ [23,'Audición o comprensión',/no entiende (?:lo que|las|mis|cuando)|parece no oir|no escucha|no responde a su nombre|no oye/],
 ]
 function suggest(text:string){
- const parts=text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[,.;!?\n]|\b(?:pero|aunque)\b/).map(s=>s.trim()).filter(s=>!/(?:\b(?:no|nunca|sin|ya no) (?:le |se |tiene |hay )?(?:molesta|asusta|llora|despierta|angustia|tapa|problemas|miedo|dificultad)|sin problemas|no le cuesta|no tengo problemas|duerme bien|no tiene miedo|no se asusta)/.test(s))
- return keywords.filter(([,,re])=>parts.some(s=>re.test(s)))
+ const parts=text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ .replace(/\b(q|xq)\b/g,'que').replace(/\bav[eé]ces\b/g,'a veces')
+ .split(/[,.;!?\n]|\b(?:pero|aunque|sin embargo|y tambien)\b/)
+ .map(s=>s.trim()).filter(s=>!/(?:\b(?:no|nunca|sin|ya no) (?:le |se |tiene |hay )?(?:molesta|asusta|llora|despierta|angustia|tapa|problemas|miedo|dificultad|repite)|sin problemas|no le cuesta|no tiene problema|no tengo problemas|duerme bien|no tiene miedo|no se asusta)/.test(s))
+ const hits=keywords.filter(([id,,re])=>parts.some(s=>{
+  if(id===12&&/no habla (?:en|fuera|con)|(?:en el nido|en el colegio|en la escuela) no habla/.test(s))return false
+  if(id===12&&/no habla nada|no usa (?:ninguna )?palabra|no dice nada/.test(s))return false
+  if(id===13&&/no entiende (?:lo que|las|mis|cuando)/.test(s))return false
+  return re.test(s)
+ }))
+ return hits
 }
 type NotesByStep=Record<number,string>
 type TopicsByStep=Record<number,number[]>
@@ -341,19 +356,19 @@ function confirmedFor(value:unknown,legacy:number[]):TopicsByStep{
  if(!value||typeof value!=='object')return {5:legacy}
  const out:TopicsByStep={}
  for(const [k,v] of Object.entries(value)){
-  if(/^([0-9]|1[0-2])$/.test(k)&&Array.isArray(v))out[Number(k)]=v.filter(id=>keywords.some(([n])=>n===id))
+  if((/^([0-9]|1[0-2])$/.test(k)||Object.prototype.hasOwnProperty.call(clarify,Number(k)-100))&&Array.isArray(v))out[Number(k)]=v.filter(id=>keywords.some(([n])=>n===id))
  }
  return out
 }
 const oldEnds=questions.map(q=>q.options.length-1)
-questions.forEach((q,k)=>{if(k>=2&&k!==5)q.options.push('Otra situación · Escribir mi respuesta')})
+questions.forEach((q,k)=>{if(k>=2&&k!==5)q.options.push('Respuesta personal')})
 function otherIndex(k:number){return k<2?-1:k===5?7:oldEnds[k]+1}
 function matches(rows:number[][],tags:number[]){
  const list=new Map<number,string[]>()
  function add(id:number,why:string){list.set(id,[...(list.get(id)??[]),why])}
  const links:number[][]=[
  [],[],[-1,-1,-1,-1,-1,0],[12,13,17,23],[14,-1,-1,-1,14],
- [15,0,8,1,20,15,15,15],[-1,-1,2,1,21],[3,19,10,1,22],[4,9],
+ [15,0,8,1,20,15,15,-1],[-1,-1,2,1,21],[3,19,10,1,22],[4,9],
  [],[],[0,2,18,18]]
  for(const k of [5,3,4,6,7,8,2,11]){
    for(const v of rows[k]??[]){
@@ -459,24 +474,56 @@ function prioritized(rows:number[][],tags:number[]){
 }
 const headings:Record<number,string>={4:'Le cuesta quedarse dormido',9:'Se despierta por la noche',14:'Cuando se acercan otros niños',15:'El llanto y lo que pasa justo antes',1:'Cuando termina una actividad',12:'Las palabras que usa para pedir',13:'Cuánto se entiende cuando habla',17:'Hablar dentro y fuera de casa',8:'Cómo reacciona al ruido'}
 
+function related(rows:number[][],confirmed:TopicsByStep){
+ const ids=new Set<number>()
+ for(let i=0;i<questions.length;i++) for(const id of confirmed[i]??[])ids.add(id)
+ const reached=new Set<number>()
+ for(let i=0;i<=Object.keys(clarify).length;i++){
+   const before=ids.size
+   for(const t of prioritized(rows,[...ids])){
+     if(!clarify[t.id])continue
+     reached.add(100+t.id)
+     for(const id of confirmed[100+t.id]??[])ids.add(id)
+   }
+   if(ids.size===before)break
+ }
+ return {tags:[...ids],reached}
+}
+function NoteEditor({value,selected,onText,onTopics,required=false}:{
+ value:string;selected:number[];onText:(value:string)=>void;onTopics:(ids:number[])=>void;required?:boolean
+}){
+ const found=suggest(value)
+ const visible=keywords.filter(k=>found.includes(k)||selected.includes(k[0]))
+ function option([id,label]:typeof keywords[number]){
+  const checked=selected.includes(id)
+  return <button key={id} type="button" aria-pressed={checked} onClick={()=>onTopics(checked?selected.filter(n=>n!==id):[...selected,id])}>{checked?'✓ ':''}{label}</button>
+ }
+ return <section className="lumiOpen">
+ <label htmlFor="lumi-note"><strong>Otro · Cuéntalo con tus palabras</strong></label>
+ <small>{required?'Puedes añadir detalles. Marca también una opción de arriba.':'Si ninguna opción encaja, puedes responder solo aquí.'}</small>
+ <textarea id="lumi-note" rows={3} maxLength={450} autoComplete="off" placeholder="Por ejemplo, en casa conversa pero en el nido se queda callado." value={value} onChange={e=>onText(e.target.value)}/>
+ <small>{value.length}/450 · Evita nombres y datos personales. Texto temporal. Solo se guardan los temas que confirmes si decides guardar la guía.</small>
+ <div role="status">{value.trim()&&<p>{found.length?'¿Esto se parece a lo que ocurre? Marca solo lo que encaje.':'Puedes continuar. Si quieres, busca un tema en la lista.'}</p>}</div>
+ {visible.length>0&&<div className="lp-list">{visible.map(option)}</div>}
+ <details><summary>Elegir otro tema de la lista</summary><div className="lp-list">{keywords.filter(k=>!visible.includes(k)).map(option)}</div></details>
+ <small>Solo los temas que marques influyen en la guía a partir de este comentario. Lumi busca palabras en este dispositivo. No detecta urgencias ni hace diagnósticos.</small>
+ {(value||selected.length>0)&&<button type="button" onClick={()=>onText('')}>Borrar texto y temas de este comentario</button>}
+ </section>
+}
 export default function FamilyStart({onExit}:{onExit:()=>void}){
  const [rows,write]=useState<number[][]>([])
  const [step,go]=useState(0)
  const [notes,writeNotes]=useState<NotesByStep>({})
  const [confirmed,setConfirmed]=useState<TopicsByStep>({})
- const tags=Array.from(new Set(Object.values(confirmed).flat()))
+ const {tags,reached}=related(rows,confirmed)
+ const [draft,setDraft]=useState<{key:number;value:string;ids:number[]}|null>(null)
  const text=notes[step]??''
  const selected=confirmed[step]??[]
- function changeNote(value:string){
+ function editNote(value:string,ids:number[]){
    writeNotes({...notes,[step]:value})
-   setConfirmed({...confirmed,[step]:[]})
+   setConfirmed({...confirmed,[step]:ids})
    answerMore({});pick(null)
  }
- function toggleTopic(id:number){
-   setConfirmed({...confirmed,[step]:selected.includes(id)?selected.filter(n=>n!==id):[...selected,id]})
-   answerMore({});pick(null)
- }
-
  const [history,record]=useState<Entry[]>([])
  const [saved,keep]=useState(recover)
  const [legacy,setLegacy]=useState(false)
@@ -495,14 +542,20 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
  const [detailsById,answerMore]=useState<DetailMap>({})
  const pending=q?undefined:topics.find(item=>clarify[item.id]&&detailsById[item.id]===undefined)?.id
  const card=book[active]
- const found=suggest(text)
- const topicButton=([id,label]:typeof keywords[number])=><button type="button" key={id} aria-pressed={selected.includes(id)} onClick={()=>toggleTopic(id)}>{selected.includes(id)?'✓ ':''}{label}</button>
+ const extraKey=100+(pending??0)
+ const extra=draft?.key===extraKey?draft:{key:extraKey,value:notes[extraKey]??'',ids:confirmed[extraKey]??[]}
+ function submitExtra(id:number,choice:number){
+   writeNotes({...notes,[extraKey]:extra.value})
+   setConfirmed({...confirmed,[extraKey]:extra.ids})
+   answerMore({...detailsById,[id]:choice})
+   setDraft(null);pick(null)
+ }
  const canWrite=step>=2&&(!!text.trim()||selected.length>0)
+ const standard=choices.filter(i=>i!==otherIndex(step))
  function advance(){
-   if(!choices.length&&canWrite){
-     const copy=rows.slice();copy[step]=[otherIndex(step)];write(copy)
-   }
-   say('');go(step+1)
+   const copy=rows.slice()
+   copy[step]=standard.length?standard:[otherIndex(step)]
+   write(copy);say('');go(step+1)
  }
  const [days,setDays]=useState<WeekDay[]>([])
  const [fromPlan,planning]=useState(false)
@@ -540,12 +593,12 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
    const end=oldEnds[step]
    const copy=rows.slice()
    copy[step]=!q.multi||i===end?[i]:choices.includes(i)?choices.filter(j=>j!==i):[...choices.filter(j=>j!==end),i]
-   if(choices.includes(otherIndex(step))&&!copy[step].includes(otherIndex(step)))changeNote('')
+   copy[step]=copy[step].filter(n=>n!==otherIndex(step))
    pick(null);answerMore({});write(copy);say('')
  }
  function saveLocal(){
    if(saved&&!window.confirm('¿Reemplazar la guía guardada en este navegador?'))return
-   try{const data={rows,tags,confirmed,history,added,week:days,choice,extraAnswers:detailsById};localStorage.setItem(storage,JSON.stringify(data));keep(data);title.current?.focus();window.scrollTo(0,0);say('Guardado en este navegador. Guarda de nuevo después de cada cambio.')}catch{say('No se pudo guardar. Puedes imprimir la cartilla.')}
+   try{const data={rows,tags,confirmed:Object.fromEntries(Object.entries(confirmed).filter(([k])=>Number(k)<13||reached.has(Number(k)))),history,added,week:days,choice,extraAnswers:detailsById};localStorage.setItem(storage,JSON.stringify(data));keep(data);title.current?.focus();window.scrollTo(0,0);say('Guardado en este navegador. Guarda de nuevo después de cada cambio.')}catch{say('No se pudo guardar. Puedes imprimir la cartilla.')}
  }
  function remove(){
    if(window.confirm('¿Eliminar la copia local de esta versión?'))try{localStorage.removeItem(storage);keep(null);say('Copia eliminada. Vuelve al inicio para cerrar esta guía.')}catch{say('No se pudo borrar la copia.')}
@@ -679,7 +732,7 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
 `}</style>
  <div className="lp-top"><button aria-label="Lumi, volver al inicio" onClick={home}><strong>lumi<span>.</span></strong></button><button onClick={()=>size(!big)}>{big?'Texto normal':'A+ Texto grande'}</button><button onClick={home}>Ir al inicio</button></div>
  <section className="lp-box" key={'lumi-step-'+step+'-'+(pending??'base')}>
- {step===0&&saved&&<div className="lp-note"><button className="lp-go" onClick={()=>{answerMore(saved.extraAnswers??{});write(saved.rows);setConfirmed(confirmedFor(saved.confirmed,saved.tags));writeNotes({});record(saved.history);setAdded(chosenSpeech(saved.added));setDays(restoreWeek(saved.week));pick(typeof saved.choice==='number'&&(chosenSpeech(saved.added).includes(saved.choice)||prioritized(saved.rows,saved.tags).some(t=>t.id===saved.choice))?saved.choice:null);go(questions.length);visit(saved.week?-3:-1);say('Guía recuperada. Por privacidad no guardamos el texto libre.')}}>{saved.week?(restoreWeek(saved.week).length===7?'Ver mi semana terminada':'Continuar en el día '+(restoreWeek(saved.week).length+1)):'Continuar mi guía'}</button><button onClick={remove}>Borrar copia</button></div>}
+ {step===0&&saved&&<div className="lp-note"><button className="lp-go" onClick={()=>{answerMore(saved.extraAnswers??{});write(saved.rows);setConfirmed(confirmedFor(saved.confirmed,saved.tags));writeNotes({});setDraft(null);record(saved.history);setAdded(chosenSpeech(saved.added));setDays(restoreWeek(saved.week));pick(typeof saved.choice==='number'&&(chosenSpeech(saved.added).includes(saved.choice)||prioritized(saved.rows,saved.tags).some(t=>t.id===saved.choice))?saved.choice:null);go(questions.length);visit(saved.week?-3:-1);say('Guía recuperada. Por privacidad no guardamos el texto libre.')}}>{saved.week?(restoreWeek(saved.week).length===7?'Ver mi semana terminada':'Continuar en el día '+(restoreWeek(saved.week).length+1)):'Continuar mi guía'}</button><button onClick={remove}>Borrar copia</button></div>}
  {step===0&&hasOld&&<button onClick={()=>setLegacy(true)}>Abrir mi plan anterior (v0.4)</button>}
  {q&&<><small>{'Pregunta '+(step+1)+' de '+questions.length}</small><progress max={questions.length} value={step+1} aria-label="Avance"/></>}
  <h1 ref={title} tabIndex={-1}>{q?q.title:pending!==undefined?clarify[pending][0]:card?card[0]:active===-3?'Mi plan semanal':active===-4?'Mis avances':active===-2?'Cartillas para tu familia':'¿Qué puede estar pasando?'}</h1>
@@ -691,26 +744,16 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
  {step>=5&&has(5,5)&&<aside>Si hay dolor o llanto inconsolable o muy distinto al habitual, busca atención médica urgente.</aside>}
  {step>=8&&has(8,2)&&<aside>Ronquidos intensos, atragantamientos o pausas al respirar durante el sueño requieren evaluación médica pronta.</aside>}
   {q?<><QuestionAudio code={'P'+String(step+1).padStart(2,'0')}/><p>{q.multi?'Marca todas las que hayas visto, aunque pasen en días distintos.':'Elige una opción.'}</p>
- <div className="lp-list">{q.options.map((label,i)=><button key={step+'-'+i} aria-pressed={choices.includes(i)} onClick={()=>choose(i)}><span aria-hidden="true">{choices.includes(i)?'✓':q.multi?'□':'○'}</span><span>{label}</span></button>)}</div>
- <details className="lumiOpen" key={step} open={choices.includes(otherIndex(step))||!!text||selected.length>0}>
- <summary>{step<2?'Añadir un comentario a mi respuesta':'Contarlo con mis palabras'}</summary>
- <label htmlFor="lumi-note">¿Qué sucede? Puedes contar un ejemplo, sin nombres ni datos personales.</label>
- <textarea id="lumi-note" autoComplete="off" rows={4} maxLength={450} value={text} placeholder="Por ejemplo, se tapa los oídos cuando uso la licuadora." onChange={e=>changeNote(e.target.value)}/>
- <small>{text.length} / 450 · Solo durante esta sesión. El texto queda fuera del PDF y de la copia guardada.</small>
- <p>Buscamos palabras en este dispositivo. Solo se agregan los temas que marques. Este campo no evalúa urgencias ni identifica diagnósticos.</p>
- {step<2&&<p>Marca también una respuesta de arriba. Si tienes dudas sobre habilidades que perdió, puedes elegir «Tengo dudas».</p>}
- {text.trim()&&step>=2&&!choices.length&&<p>Puedes continuar solo con tu texto.</p>}
- {text.trim()&&!found.length&&<p role="status">No encontré una coincidencia clara. Puedes seguir o elegir un tema de la lista.</p>}
- {(found.length>0||selected.length>0)&&<><strong>¿Alguno describe lo que pasa?</strong><div className="lp-list">{keywords.filter(k=>found.includes(k)||selected.includes(k[0])).map(topicButton)}</div></>}
- <details><summary>Buscar entre todos los temas</summary><div className="lp-list">{keywords.filter(k=>!found.includes(k)&&!selected.includes(k[0])).map(topicButton)}</div></details>
- {(text||selected.length>0)&&<button type="button" onClick={()=>changeNote('')}>Borrar comentario y temas de esta pregunta</button>}
- </details>
+ <div className="lp-list">{q.options.map((label,i)=>i===otherIndex(step)?null:<button key={step+'-'+i} aria-pressed={choices.includes(i)} onClick={()=>choose(i)}><span aria-hidden="true">{choices.includes(i)?'✓':q.multi?'□':'○'}</span><span>{label}</span></button>)}</div>
+ <NoteEditor value={text} selected={selected} required={step<2} onText={v=>editNote(v,[])} onTopics={ids=>editNote(text,ids)}/>
  {step===0&&has(0,4)&&<p>Esta versión cubre de 1 a 9 años. Puedes volver al inicio para explorar las áreas.</p>}
- <div className="lp-nav">{step>0&&<button onClick={()=>go(step-1)}>Volver</button>}<button className="lp-go" disabled={(!choices.length&&!canWrite)||(step===0&&has(0,4))} onClick={advance}>{step===questions.length-1?'Continuar':'Continuar →'}</button></div></>:
+ <div className="lp-nav">{step>0&&<button onClick={()=>go(step-1)}>Volver</button>}<button className="lp-go" disabled={(!standard.length&&!canWrite)||(step===0&&has(0,4))} onClick={advance}>{step===questions.length-1?'Continuar':'Continuar →'}</button></div></>:
  <>
  {pending!==undefined?<><QuestionAudio code={'A'+String(pending).padStart(2,'0')}/><p>Elige lo que hayas visto. Si no lo sabes, puedes decirlo sin tener que hacer una prueba.</p>
- <div className="lp-list">{clarify[pending].slice(1).map((label,i)=><button key={label} onClick={()=>answerMore({...detailsById,[pending]:i})}>{label}</button>)}</div>
- <button onClick={()=>{go(questions.length-1);answerMore({})}}>Revisar respuestas</button></>:
+ <div className="lp-list">{clarify[pending].slice(1).map((label,i)=><button key={label} onClick={()=>submitExtra(pending,i)}>{label}</button>)}</div>
+ <NoteEditor value={extra.value} selected={extra.ids} onText={v=>setDraft({key:extraKey,value:v,ids:[]})} onTopics={ids=>setDraft({...extra,ids})}/>
+ <button className="lp-go" disabled={!extra.value.trim()&&!extra.ids.length} onClick={()=>submitExtra(pending,-1)}>Continuar con mi respuesta</button>
+ <button onClick={()=>{setDraft(null);go(questions.length-1);answerMore({})}}>Revisar respuestas</button></>:
  <>
  {active<0&&<nav className="weekTabs" aria-label="Mi guía familiar">
  {['Mi informe','Cartillas','Mi semana','Mis avances'].map((label,i)=><button type="button" key={label} aria-current={active===-1-i?'page':undefined} onClick={()=>visit(-1-i)}>{label}</button>)}
@@ -769,6 +812,8 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
  <h2>{has(11,2)?'El descanso merece atención':has(11,0)?'Hacerse entender le está costando':has(11,1)?'Participar en juegos o salidas le cuesta':has(11,3)?'Hay momentos del día que le cuestan':'Lo que sabemos hasta ahora'}</h2>
  <p>{has(11,2)&&has(8,0)?'Mencionaste que le cuesta dormirse y que eso afecta su descanso. Conviene distinguir lo que ocurre al dejar de jugar de lo que pasa una vez en la cama.':rows[11].map(i=>questions[11].options[i]).join(' · ')+'.'} {has(11,2)&&has(6,3)&&'Ambas dificultades pueden coincidir, pero aún no sabemos si una provoca la otra.'}</p></div></div>
  {Object.values(notes).some(t=>t.trim())&&<details className="lumiOpen"><summary>Lo que escribiste · Solo en esta sesión</summary>{questions.map((item,i)=>notes[i]?.trim()?<div key={i}><b>{item.title}</b><p>{notes[i]}</p><button onClick={()=>{select(-1);go(i);say('')}}>Editar esta respuesta</button></div>:null)}</details>}
+ {Array.from(reached).some(k=>notes[k]?.trim())&&<details className="lumiOpen"><summary>Otros comentarios de seguimiento</summary>{Array.from(reached).map(k=>notes[k]?.trim()?<div key={k}><b>{clarify[k-100][0]}</b><p>{notes[k]}</p><button onClick={()=>{const copy={...detailsById};delete copy[k-100];answerMore(copy)}}>Editar comentario</button></div>:null)}</details>}
+ {tags.length>0&&<section className="tip7"><strong>Temas que confirmaste al escribir</strong><ul>{tags.map(id=><li key={id}>{keywords.find(k=>k[0]===id)?.[1]} · <button onClick={()=>visit(id)}>{book[id][0]}</button></li>)}</ul></section>}
  <p className="intro7"><b>¿Esto significa que tiene autismo o TDAH?</b> Estas respuestas no permiten confirmarlo ni descartarlo. Para entender qué ocurre importan su edad, cómo ha cambiado con el tiempo y qué sucede en distintos lugares.</p>
  <div className="facts7"><p><b>Dónde lo notas</b>{rows[9].map(i=>questions[9].options[i]).join(' · ')}.</p>
  <p><b>Cómo te comunica lo que quiere</b>{rows[2].map(i=>questions[2].options[i]).join(' · ')}.</p></div>
@@ -776,7 +821,7 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
  {has(3,0)&&has(5,1)&&<p>Cuando no logra hacerse entender también aparece el llanto. La frustración podría influir, pero no explica necesariamente todos los episodios.</p>}
  {has(3,2)&&has(4,0)&&<p>Que hable más en casa y se asuste con otros niños invita a comparar lugares y personas. No basta para atribuirlo a timidez.</p>}
  <h2>Lo que notas en su día a día</h2><div className="notes7">{baseTopics.map(({id,why})=><section className="l6-line" key={id}><div className="topic7"><img alt="" loading="lazy" src={import.meta.env.BASE_URL+'images/categories/'+images[art[id]]+'.png'} onError={e=>{e.currentTarget.hidden=true}}/><div><span className="label7">{names[art[id]]}</span><h2>{headings[id]??book[id][0]}</h2></div></div><small>{why.join(' · ')}</small>
- <p>{meanings[id]}</p>{adjust[id]&&<p>{adjust[id][detailsById[id]]}</p>}</section>)}
+ <p>{meanings[id]}</p>{adjust[id]&&detailsById[id]>=0&&<p>{adjust[id][detailsById[id]]}</p>}</section>)}
  </div><h2>Qué conviene consultar</h2>
  {rows[3].some(i=>i<4)&&<p>Por lo que cuentas del habla o la comprensión, pide una revisión del lenguaje y la audición. Puedes solicitarla desde ahora.</p>}
  <p>{has(10,2)||rows[11].some(i=>i<4)?'Como se repite con frecuencia o afecta su día, pide una evaluación de desarrollo en tu centro de salud.':'Si te preocupa su desarrollo, puedes pedir una evaluación aunque la dificultad sea ocasional.'} {has(12,0)?'Comparte lo que ha cambiado con el equipo que ya lo atiende.':has(12,1)?'Si ya tienes una cita, lleva este resumen. En caso de empeoramiento pide que adelanten la atención.':'Lleva un ejemplo de lo que pasó antes, qué hizo el niño y qué lo ayudó.'}</p>
@@ -823,7 +868,7 @@ export default function FamilyStart({onExit}:{onExit:()=>void}){
  visit(-3)
  say((removeLesson?'Cartilla retirada. Se mantienen los registros.':last?.outcome===2?'Cartilla añadida, en pausa por el último registro de malestar.':days.length===7?'Cartilla añadida para la próxima semana.':'Cartilla elegida para hoy. No se ha registrado la actividad todavía.')+' Guarda para conservar el cambio.')
  }}>{added.includes(active)?'Quitar de mi semana':'Añadir a mi semana'}</button>}</div></section>}
- {adjust[active]&&<p>{adjust[active][detailsById[active]]}</p>}
+ {adjust[active]&&detailsById[active]>=0&&<p>{adjust[active][detailsById[active]]}</p>}
  {last&&<aside>Última vez · {feedback[last.outcome]}. {follow[last.outcome]}</aside>}
  <h2>Antes de empezar</h2><p>{ages[rows[0][0]]} {has(2,0)?'Acepta tanto los gestos como las palabras.':has(2,4)?'Deja su comunicador al alcance.':'Dale tiempo para responder a su manera.'}</p>
  <h2>Paso a paso</h2><ol><li>{card[1]}</li><li>{card[2]}</li>{lesson&&<li>{lesson.steps[2]}</li>}{coaching[active]&&<li>{coaching[active][2]}</li>}</ol>
