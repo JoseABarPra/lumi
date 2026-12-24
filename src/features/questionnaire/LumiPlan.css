@@ -1,0 +1,30 @@
+.lp{min-height:100dvh;background:linear-gradient(155deg,#e1f3eb,#faf8f1 55%);padding:0 16px 54px;color:#193b4a;font-size:1.12rem;line-height:1.55}
+.lp-big{font-size:1.4rem}
+.lp-top,.lp-nav,.lp-title{display:flex;gap:14px;align-items:center}
+.lp-top,.lp-nav{flex-wrap:wrap;justify-content:space-between;padding:16px 0;max-width:880px;margin:auto}
+.lp-top strong{font-size:2em;color:#176b63;letter-spacing:-.07em;margin-right:auto}
+.lp-top strong span{color:#d87b51}
+.lp button,.lp a{min-height:48px;text-decoration:underline;text-underline-offset:4px;color:#155e55;font-weight:600}
+.lp button:focus-visible{outline:3px solid #154f78;outline-offset:3px}
+.lp-box{max-width:780px;background:white;margin:auto;border-radius:30px;padding:clamp(20px,5vw,52px);box-shadow:0 16px 55px #103a3410}
+.lp small{color:#176b63;font-weight:700;font-size:.88em}
+.lp progress{display:block;width:100%;height:12px;accent-color:#176b63;margin:12px 0 22px}
+.lp h1{font-size:clamp(1.55em,4vw,2em);letter-spacing:-.035em;margin:12px 0 18px;outline:none}
+.lp h2{font-size:1.27em;margin:6px 0}
+.lp p,.lp li{margin:10px 0}
+.lp-list{display:grid;gap:10px;margin:20px 0}
+.lp-list button,.lp .lp-go{border:1px solid #94afa9;padding:14px 18px;border-radius:16px;text-decoration:none;text-align:left;display:flex;align-items:center;gap:12px}
+.lp-list button:hover{background:#eff9f5}
+.lp-list button[aria-pressed=true],.lp .lp-go{background:#176b63;color:white}
+.lp .lp-go:disabled{background:#e2eae8;color:#4c6460}
+.lp-nav{margin-top:18px;border-top:1px solid #d9e6e1}
+.lp-nav .lp-go{margin-left:auto}
+.lp article,.lp-note,.lp aside,.lp-alt{padding:clamp(14px,3vw,24px);border-radius:22px;margin:22px 0;background:#e7f5ee}
+.lp article{background:#fcfaf5;border:1px solid #e6e3da}
+.lp aside{background:#fff0d3;color:#67400c}
+.lp-alt{background:#edeafa}
+.lp-title img{width:clamp(72px,18vw,115px);object-fit:contain}
+.lp ol{list-style:decimal;padding-left:1.5em}
+.lp li::marker{color:#176b63;font-weight:bold}
+@media(max-width:500px){.lp-top{gap:8px;font-size:.83em}.lp-top strong{width:100%}.lp-title{display:block}.lp{padding-inline:10px}}
+@media print{.lp button,.lp-top,.lp-nav,.lumi-footer{display:none!important}.lp,.lp-box{padding:0;background:white;box-shadow:none;font-size:11pt}.lp article,.lp-note{break-inside:avoid}.lp-title img{width:65px}}

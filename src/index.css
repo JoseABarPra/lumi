@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lumi-navy: #193b4a;
+  --color-lumi-primary: #176b63;
+  --color-lumi-primary-dark: #10554e;
+  --color-lumi-mint: #ddf3e9;
+  --color-lumi-yellow: #f7ce78;
+  --color-lumi-coral: #f5a98f;
+  --color-lumi-lavender: #e9e3f8;
+  --color-lumi-background: #faf9f6;
+  --color-lumi-text: #344953;
+  --color-lumi-border: #dce5e3;
+
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+
+  --radius-lumi-sm: 12px;
+  --radius-lumi-md: 20px;
+  --radius-lumi-lg: 32px;
+  --radius-lumi-xl: 48px;
+}
+
+@layer base {
+  html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+    background: var(--color-lumi-background);
+    color: var(--color-lumi-text);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-lumi-navy);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-lumi-primary);
+    outline-offset: 5px;
+  }
+
+  ::selection {
+    background: var(--color-lumi-mint);
+    color: var(--color-lumi-navy);
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  .lumi-container {
+    width: min(100% - 2.5rem, 1280px);
+    margin-inline: auto;
+  }
+
+  .lumi-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 52px;
+    padding: 0.875rem 1.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition:
+      background-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .lumi-button-primary {
+    background: var(--color-lumi-primary);
+    color: white;
+  }
+
+  .lumi-button-primary:hover {
+    background: var(--color-lumi-primary-dark);
+  }
+
+  .lumi-button:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (min-width: 768px) {
+  .lumi-container {
+    width: min(100% - 5rem, 1280px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
